@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.TextField?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.habits.controllers.AddHabitController">
+    <top>
+        <HBox spacing="15" style="-fx-padding: 15" alignment="CENTER_LEFT">
+            <Button onAction="#handleCancel">Back</Button>
+            <Label>Add New Habit</Label>
+        </HBox>
+    </top>
+    <center>
+        <HBox alignment="CENTER">
+            <VBox spacing="8" style="-fx-padding: 15;" prefWidth="75">
+                <Label>Icon:</Label>
+                <TextField fx:id="iconField" style="-fx-padding: 0 0 8 0; -fx-font-size: 24px;" />
+            </VBox>
+            <VBox spacing="8" style="-fx-padding: 15" HBox.hgrow="ALWAYS">
+                <Label>Name:</Label>
+                <TextField fx:id="nameField" style="-fx-padding: 0 0 8 0" />
+            </VBox>
+        </HBox>
+    </center>
+    <bottom>
+        <VBox spacing="15" style="-fx-padding: 15" alignment="CENTER" fillWidth="false">
+            <Label fx:id="errorLabel" style="-fx-font-color: red;"> </Label>
+            <Button onAction="#handleSubmit">Create!</Button>
+        </VBox>
+    </bottom>
+</BorderPane>

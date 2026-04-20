@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.habits.controllers.CheckInController">
+    <top>
+
+        <HBox spacing="8" alignment="CENTER" style="-fx-padding: 8 0 4 0;">
+            <Label text="🔥 Streak" />
+            <Label fx:id="streakLabel" text="10" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="8">
+            <VBox spacing="5" style="-fx-padding: 15;" alignment="CENTER" fillWidth="false">
+                <GridPane fx:id="gridContainer" hgap="3" vgap="3">
+                    <!-- heatmap here -->
+                </GridPane>
+            </VBox>
+            <VBox fx:id="habitContainer" spacing="8" style="-fx-padding: 0 15 15 15;">
+                <!-- rows here -->
+            </VBox>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-padding: 15;">
+            <Button fx:id="newHabitButton">New Habit</Button>
+        </HBox>
+    </bottom>
+</BorderPane>
