@@ -105,7 +105,7 @@ public class CheckInController {
             Region spacer = new Region();
             HBox.setHgrow(spacer, Priority.ALWAYS);
 
-            Button button = getButton(habit, today);
+            Button button = getCompleteButton(habit, today);
 
             HBox hbox = new HBox(10, iconLabel, nameLabel, spacer, button);
             hbox.setAlignment(Pos.CENTER_LEFT);
@@ -114,7 +114,7 @@ public class CheckInController {
         }
     }
 
-    private Button getButton(Habit habit, Day today) {
+    private Button getCompleteButton(Habit habit, Day today) {
         Button button = new Button("Complete");
 
         if (today.completedHabits.contains(habit.id)) {

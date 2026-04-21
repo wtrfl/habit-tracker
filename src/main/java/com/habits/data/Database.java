@@ -31,7 +31,7 @@ public class Database {
 
     public void increaseOrResetStreak() {
         if (lastStreakDay == null) {
-            currentStreak = 0;
+            currentStreak = 1;
             lastStreakDay = LocalDate.now();
         }
         if (LocalDate.now().equals(lastStreakDay)) return;
@@ -46,7 +46,7 @@ public class Database {
         FileManager.save(instance);
     }
 
-    public String createHabit(String name, String icon) {
+    public void createHabit(String name, String icon) {
         Habit habit = new Habit();
         String id = UUID.randomUUID().toString();
         habit.id = id;
@@ -54,7 +54,6 @@ public class Database {
         habit.icon = icon;
         habitMap.put(id, habit);
         FileManager.save(instance);
-        return id;
     }
 
     public Habit getHabit(String id) {
@@ -69,11 +68,10 @@ public class Database {
         this.habitMap = habitMap;
     }
 
-    public LocalDate createDay() {
+    public void createDay() {
         LocalDate today = LocalDate.now();
         Day day = new Day(today);
         dayMap.put(today, day);
-        return today;
     }
 
     public Day getToday() {
